@@ -104,7 +104,24 @@ clearHistoryBtn.addEventListener('click', () => {
   renderHistory()
 })
 
+// ─── theme toggle ────────────────────────────────────────────────────────────
+
+const themeToggle = document.getElementById('theme-toggle')
+
+function applyTheme(light) {
+  document.documentElement.classList.toggle('light', light)
+  themeToggle.textContent = light ? '☀️' : '🌙'
+  themeToggle.setAttribute('aria-label', light ? 'Mudar para tema escuro' : 'Mudar para tema claro')
+}
+
+themeToggle.addEventListener('click', () => {
+  const light = !document.documentElement.classList.contains('light')
+  localStorage.setItem('calc-theme', light ? 'light' : 'dark')
+  applyTheme(light)
+})
+
 // ─── init ────────────────────────────────────────────────────────────────────
 
 updateDisplay(calc.getDisplay())
 renderHistory()
+applyTheme(document.documentElement.classList.contains('light'))

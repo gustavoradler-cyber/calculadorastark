@@ -293,3 +293,66 @@ body {
   color: var(--danger-color);
   border-color: var(--danger-border);
 }
+
+/* ---------------------------------------------------------
+   11. TOGGLE DE TEMA
+   --------------------------------------------------------- */
+#theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#theme-toggle:hover  { background: var(--btn-hover-bg); }
+#theme-toggle:active { transform: scale(0.90); }
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   12. RESPONSIVIDADE — MOBILE (≤ 600px)
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+  body {
+    padding: 72px 12px 20px;
+    align-items: flex-start;
+  }
+
+  .app-container {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .calculator {
+    flex: none;
+    width: 100%;
+  }
+
+  .history-panel {
+    width: 100%;
+    max-height: 200px;
+  }
+
+  #result-display {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    min-height: 48px;
+  }
+}
