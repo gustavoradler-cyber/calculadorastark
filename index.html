@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Anti-flash theme script — populated in Story 3.2 -->
+  <script>
+    (function () {
+      var s = localStorage.getItem('calc-theme')
+      if (s === 'light' || (!s && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.classList.add('light')
+      }
+    })()
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button id="theme-toggle" aria-label="Mudar para tema claro">🌙</button>
+
   <main class="app-container">
 
     <section class="calculator" aria-label="Calculadora">
